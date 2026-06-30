@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarVision AI - Asistente Inteligente de Fotografía Automotriz</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background glow elements for aesthetic depth -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-camera-retro logo-icon"></i>
+                <span class="logo-text">CarVision <span class="logo-accent">AI</span></span>
+            </div>
+            <div class="header-controls">
+                <div id="mode-badge" class="mode-badge badge-demo">
+                    <span class="badge-dot"></span>
+                    <span id="mode-text">Modo Demo</span>
+                </div>
+                <button id="btn-settings" class="btn-icon" title="Configurar API Key">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="app-container">
+        
+        <!-- SECTION 1: HERO / LANDING PAGE -->
+        <section id="sec-hero" class="sec-hero">
+            <div class="hero-content">
+                <div class="hero-tag">Inteligencia Artificial para Concesionarios</div>
+                <h1>Eleva el nivel de tus fotos. <span class="text-gradient">Vende más rápido.</span></h1>
+                <p class="hero-subtitle">Optimiza las imágenes de tus vehículos usados con análisis fotográfico automatizado y obtén el mejor reporte de marketing para tus publicaciones digitales.</p>
+                <div class="hero-actions">
+                    <a href="#sec-workflow" id="btn-start" class="btn-primary">
+                        <span>Comenzar Análisis</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="README.md" target="_blank" class="btn-secondary">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Saber Más (Académico)</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-preview">
+                    <div class="card-image-box">
+                        <div class="scanner-line"></div>
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800" alt="Vista previa de escaneo de vehículo" class="preview-img">
+                        <div class="detection-box" style="top: 25%; left: 15%; width: 70%; height: 55%;">
+                            <span class="detection-label">Porsche 911 - 92% Calidad</span>
+                        </div>
+                    </div>
+                    <div class="card-stats-preview">
+                        <div class="stat-item-preview">
+                            <span class="label">Iluminación</span>
+                            <div class="bar-container"><div class="bar" style="width: 85%"></div></div>
+                            <span class="val">Excelente</span>
+                        </div>
+                        <div class="stat-item-preview">
+                            <span class="label">Fondo Limpio</span>
+                            <div class="bar-container"><div class="bar bar-warn" style="width: 55%"></div></div>
+                            <span class="val">Mejorable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: WORKFLOW (FORM + UPLOADER) -->
+        <section id="sec-workflow" class="sec-workflow card-glass hide-init">
+            <div class="section-title">
+                <h2><i class="fa-solid fa-car-tunnel title-icon"></i>Datos del Vehículo y Carga de Fotos</h2>
+                <p>Ingresa los detalles básicos del vehículo para calibrar el análisis comercial y sube tus fotografías.</p>
+            </div>
+
+            <div class="workflow-grid">
+                <!-- Vehicle Form (Left) -->
+                <div class="form-container">
+                    <h3 class="subsection-title">1. Detalles del Vehículo</h3>
+                    <form id="vehicle-form" class="grid-form">
+                        <div class="form-group">
+                            <label for="car-brand">Marca</label>
+                            <input type="text" id="car-brand" placeholder="Ej. Toyota, Ford, BMW" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="car-model">Modelo</label>
+                            <input type="text" id="car-model" placeholder="Ej. Corolla, Mustang, Serie 3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="car-year">Año</label>
+                            <input type="number" id="car-year" min="1950" max="2027" placeholder="Ej. 2020" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="car-body">Tipo de Carrocería</label>
+                            <select id="car-body" required>
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="Sedán">Sedán</option>
+                                <option value="SUV">SUV / Crossover</option>
+                                <option value="Hatchback">Hatchback</option>
+                                <option value="Pickup">Pickup / Camioneta</option>
+                                <option value="Coupé">Coupé</option>
+                                <option value="Deportivo">Deportivo / Convertible</option>
+                                <option value="Monovolumen">Monovolumen / Van</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="car-condition">Estado General</label>
+                            <select id="car-condition">
+                                <option value="Excelente">Excelente (Como nuevo, sin detalles)</option>
+                                <option value="Muy Bueno" selected>Muy Bueno (Detalles mínimos por uso)</option>
+                                <option value="Bueno">Bueno (Detalles visibles de desgaste)</option>
+                                <option value="A Reparar">A Reparar / Proyecto</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- File Uploader (Right) -->
+                <div class="upload-container">
+                    <h3 class="subsection-title">2. Cargar Fotografías</h3>
+                    <div id="dropzone" class="dropzone">
+                        <input type="file" id="file-input" multiple accept="image/*" class="file-input">
+                        <div class="dropzone-content">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <p class="dropzone-text">Arrastra tus fotos aquí o <span class="text-highlight">haz clic para explorar</span></p>
+                            <span class="dropzone-subtext">Sube hasta 10 fotos del vehículo (Formatos JPG, PNG)</span>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnails Grid -->
+                    <div id="thumbnails-wrapper" class="thumbnails-wrapper hide">
+                        <div class="thumbnails-header">
+                            <span>Imágenes seleccionadas (<span id="file-count">0</span>)</span>
+                            <button id="btn-clear-images" class="btn-text-danger"><i class="fa-solid fa-trash-can"></i> Limpiar todo</button>
+                        </div>
+                        <div id="thumbnails-grid" class="thumbnails-grid">
+                            <!-- JS will inject selected image previews here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Analysis CTA -->
+            <div class="action-footer">
+                <button id="btn-analyze" class="btn-primary btn-large btn-disabled" disabled>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Analizar Vehículo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SCANNING / PROCESSING SCREEN -->
+        <section id="sec-scanning" class="sec-scanning card-glass hide">
+            <div class="scanner-container">
+                <div class="scanner-visual">
+                    <div id="scanner-active-image-box" class="scanner-active-image-box">
+                        <div class="scanning-beam"></div>
+                        <img id="scanner-current-img" src="" alt="Escaneo en proceso">
+                        <div class="scanning-corners"></div>
+                    </div>
+                    <div class="scanning-hud">
+                        <div class="hud-item"><span class="hud-label">ANALIZANDO</span><span id="hud-car-name" class="hud-value">CARGANDO...</span></div>
+                        <div class="hud-item"><span class="hud-label">MÉTODO</span><span id="hud-method" class="hud-value">DEMO_MODE</span></div>
+                    </div>
+                </div>
+                <div class="scanner-status">
+                    <h2>Procesando Imágenes mediante IA...</h2>
+                    <div class="progress-bar-container">
+                        <div id="scanner-progress-bar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <ul id="scanner-steps" class="scanner-steps">
+                        <li id="step-1" class="step"><i class="fa-solid fa-spinner fa-spin"></i> Inicializando modelos de visión...</li>
+                        <li id="step-2" class="step pending"><i class="fa-regular fa-circle"></i> Evaluando iluminación y rango dinámico...</li>
+                        <li id="step-3" class="step pending"><i class="fa-regular fa-circle"></i> Analizando encuadres y composición de portada...</li>
+                        <li id="step-4" class="step pending"><i class="fa-regular fa-circle"></i> Detectando ángulos ausentes en la publicación...</li>
+                        <li id="step-5" class="step pending"><i class="fa-regular fa-circle"></i> Generando copys de venta y recomendaciones comerciales...</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ANALYSIS RESULTS DASHBOARD -->
+        <section id="sec-results" class="sec-results hide">
+            <!-- Summary Header Cards -->
+            <div class="results-header-grid">
+                <!-- Score Card -->
+                <div class="card-glass stat-card">
+                    <div class="stat-card-title">Puntaje Fotográfico</div>
+                    <div class="score-radial-container">
+                        <svg class="score-ring" width="120" height="120">
+                            <circle class="score-ring-bg" cx="60" cy="60" r="50" stroke-width="10" fill="transparent"/>
+                            <circle id="score-ring-progress" class="score-ring-progress" cx="60" cy="60" r="50" stroke-width="10" fill="transparent" stroke-dasharray="314.15" stroke-dashoffset="314.15"/>
+                        </svg>
+                        <div id="score-text-value" class="score-text-value">0</div>
+                    </div>
+                    <div id="score-rating-label" class="score-rating-label">Cargando...</div>
+                </div>
+
+                <!-- Fast Info Card -->
+                <div class="card-glass info-summary-card">
+                    <div class="summary-details">
+                        <h3 id="res-car-title">Toyota Corolla 2020</h3>
+                        <div class="details-list">
+                            <div class="detail-row"><span class="lbl"><i class="fa-solid fa-camera"></i> Fotos Cargadas:</span><span id="sum-photos-count" class="val">0</span></div>
+                            <div class="detail-row"><span class="lbl"><i class="fa-solid fa-star"></i> Portada Recomendada:</span><span id="sum-cover-index" class="val">Foto #1</span></div>
+                            <div class="detail-row"><span class="lbl"><i class="fa-solid fa-circle-exclamation text-danger"></i> Fotos a Cambiar:</span><span id="sum-replace-count" class="val">0</span></div>
+                            <div class="detail-row"><span class="lbl"><i class="fa-solid fa-list-check text-warning"></i> Ángulos Faltantes:</span><span id="sum-missing-count" class="val">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Card -->
+                <div class="card-glass quick-actions-card">
+                    <div class="quick-actions-title">Acciones del Reporte</div>
+                    <div class="action-buttons-stack">
+                        <button id="btn-export-pdf" class="btn-primary w-full"><i class="fa-solid fa-file-pdf"></i> Exportar Reporte PDF</button>
+                        <button id="btn-restart" class="btn-secondary w-full"><i class="fa-solid fa-rotate-left"></i> Nuevo Análisis</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav card-glass">
+                <button id="tab-btn-photos" class="tab-btn active"><i class="fa-solid fa-images"></i> Análisis Fotográfico</button>
+                <button id="tab-btn-commercial" class="tab-btn"><i class="fa-solid fa-comments-dollar"></i> Reporte Comercial</button>
+            </div>
+
+            <!-- Tab Panels -->
+            <div class="tabs-content">
+                <!-- PANEL 1: PHOTO ANALYSIS -->
+                <div id="panel-photos" class="tab-panel active">
+                    
+                    <!-- Cover Photo Announcement banner -->
+                    <div class="cover-selection-banner card-glass">
+                        <div class="banner-icon"><i class="fa-solid fa-award"></i></div>
+                        <div class="banner-body">
+                            <h4>Foto Recomendada para Portada</h4>
+                            <p id="cover-recommendation-desc">La Foto #1 tiene el mejor encuadre de tres cuartos delantero y fondo limpio para maximizar las visitas en la publicación.</p>
+                        </div>
+                    </div>
+
+                    <div class="analysis-layout-grid">
+                        <!-- Photo Details Grid (Left) -->
+                        <div class="photo-details-container">
+                            <h3 class="subsection-title">Evaluación por Fotografía</h3>
+                            <div id="photo-analysis-grid" class="photo-analysis-grid">
+                                <!-- Dynamic JS Cards here -->
+                            </div>
+                        </div>
+
+                        <!-- Missing Angles & Tips Column (Right) -->
+                        <div class="side-analysis-column">
+                            <!-- Checklist Card -->
+                            <div class="card-glass side-card">
+                                <h3 class="subsection-title"><i class="fa-solid fa-clipboard-list text-primary"></i> Checklist de Ángulos</h3>
+                                <p class="card-info-text">Una publicación profesional debe cubrir todos los ángulos críticos para generar confianza y transparencia.</p>
+                                <div id="checklist-container" class="checklist-container">
+                                    <!-- Dynamic checklist items -->
+                                </div>
+                            </div>
+
+                            <!-- Photographer Tips Card -->
+                            <div class="card-glass side-card">
+                                <h3 class="subsection-title"><i class="fa-solid fa-lightbulb text-warning"></i> Consejos de Fotografía</h3>
+                                <ul id="photographer-tips-list" class="tips-list">
+                                    <!-- Dynamic tips list -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: COMMERCIAL REPORT -->
+                <div id="panel-commercial" class="tab-panel">
+                    <div class="commercial-grid">
+                        <!-- AI Copywriter Section -->
+                        <div class="card-glass commercial-card copywriter-card">
+                            <div class="card-header-with-action">
+                                <h3 class="subsection-title"><i class="fa-solid fa-pen-nib text-primary"></i> Propuesta de Publicación Optimizada</h3>
+                                <button id="btn-copy-listing" class="btn-icon-text" title="Copiar al portapapeles"><i class="fa-regular fa-copy"></i> Copiar Copy</button>
+                            </div>
+                            <div class="listing-output-box">
+                                <div class="listing-title-box">
+                                    <span class="label-badge">Título Sugerido</span>
+                                    <h4 id="commercial-suggested-title">Cargando título...</h4>
+                                </div>
+                                <div class="listing-description-box">
+                                    <span class="label-badge">Descripción Comercial</span>
+                                    <pre id="commercial-suggested-desc">Cargando descripción comercial...</pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side Commercial Insights -->
+                        <div class="commercial-side-column">
+                            <!-- Aspects to Highlight -->
+                            <div class="card-glass commercial-card">
+                                <h3 class="subsection-title"><i class="fa-solid fa-sparkles text-success"></i> Aspectos a Destacar</h3>
+                                <ul id="commercial-highlights-list" class="highlights-list">
+                                    <!-- Dynamic Highlights -->
+                                </ul>
+                            </div>
+
+                            <!-- Emotional Triggers -->
+                            <div class="card-glass commercial-card">
+                                <h3 class="subsection-title"><i class="fa-solid fa-heart text-danger"></i> ¿Qué transmitir al cliente?</h3>
+                                <div id="commercial-triggers-grid" class="triggers-grid">
+                                    <!-- Dynamic Emotional Triggers -->
+                                </div>
+                            </div>
+
+                            <!-- Posting Tips -->
+                            <div class="card-glass commercial-card">
+                                <h3 class="subsection-title"><i class="fa-solid fa-gauge-high text-warning"></i> Mejora de la Publicación</h3>
+                                <ul id="commercial-posting-tips-list" class="tips-list">
+                                    <!-- Dynamic posting tips -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SETTINGS MODAL (Gemini API Config) -->
+    <div id="modal-settings" class="modal-overlay hide">
+        <div class="modal-card card-glass">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gears"></i> Configuración del Sistema</h3>
+                <button id="btn-close-settings" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-group">
+                    <label for="setting-api-key">Google Gemini API Key</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-key input-icon"></i>
+                        <input type="password" id="setting-api-key" placeholder="AIzaSy...">
+                    </div>
+                    <p class="input-help">Ingresa tu API Key de Google Cloud Console para habilitar la visión real en vivo. De lo contrario, se usará el Modo Demo automático.</p>
+                </div>
+                <div class="modal-group">
+                    <label for="setting-model">Modelo de Vision IA</label>
+                    <select id="setting-model">
+                        <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Recomendado - Rápido)</option>
+                        <option value="gemini-1.5-flash">Gemini 1.5 Flash (Estable)</option>
+                        <option value="gemini-1.5-pro">Gemini 1.5 Pro (Completo pero más lento)</option>
+                    </select>
+                </div>
+                <div class="modal-info-alert">
+                    <i class="fa-solid fa-circle-question info-icon"></i>
+                    <div>
+                        <strong>¿Cómo obtener una API Key gratuita?</strong>
+                        <p>Puedes crear una API Key sin costo en <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio <i class="fa-solid fa-arrow-up-right-from-square"></i></a> para tu demostración académica.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-save-settings" class="btn-primary">Guardar Configuración</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE EXPAND MODAL -->
+    <div id="modal-zoom" class="modal-overlay hide">
+        <div class="modal-card card-glass zoom-card">
+            <button id="btn-close-zoom" class="btn-close zoom-close">&times;</button>
+            <div class="zoom-body">
+                <div class="zoom-image-container">
+                    <img id="zoom-img" src="" alt="Vista expandida del vehículo">
+                </div>
+                <div class="zoom-details-container card-glass">
+                    <h3 id="zoom-title">Foto #1</h3>
+                    <div class="zoom-metrics">
+                        <div class="metric-item">
+                            <span class="lbl">Nitidez</span>
+                            <span id="zoom-val-sharpness" class="val">0/100</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="lbl">Iluminación</span>
+                            <span id="zoom-val-lighting" class="val">0/100</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="lbl">Encuadre</span>
+                            <span id="zoom-val-framing" class="val">0/100</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="lbl">Limpieza visual</span>
+                            <span id="zoom-val-cleanliness" class="val">0/100</span>
+                        </div>
+                    </div>
+                    <div class="zoom-comments">
+                        <h4>Detalles de Análisis:</h4>
+                        <p id="zoom-comment-text">Evaluando detalles...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 CarVision AI. Desarrollado como Prototipo Funcional de Demostración Académica.</p>
+            <div class="footer-links">
+                <a href="#sec-hero">Inicio</a>
+                <a href="README.md" target="_blank">Documentación</a>
+                <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
